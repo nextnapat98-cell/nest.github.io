@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สรุปหลักสูตรคณิตศาสตร์เพิ่มเติม ม.4-ม.6</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6baf;
+            --secondary: #ff7e5f;
+            --accent: #2ecc71;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --text: #333333;
+            --text-light: #6c757d;
+            --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-card: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+            --gradient-header: linear-gradient(90deg, rgba(74,107,175,0.1), rgba(255,126,95,0.05));
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--gradient-bg);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            background: var(--gradient-bg);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary);
+            background: rgba(74, 107, 175, 0.1);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        nav a:hover::after, nav a.active::after {
+            width: 70%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+            z-index: -2;
+            animation: zoomEffect 20s infinite alternate;
+        }
+        
+        @keyframes zoomEffect {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 5px 15px rgba(74, 107, 175, 0.4);
+        }
+        
+        .btn-primary:hover {
+            background: #3a5a9f;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 107, 175, 0.6);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        /* Main Content */
+        main {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px 20px 0 0;
+            margin-top: -30px;
+            position: relative;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.1);
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-light);
+        }
+        
+        /* Card Styles */
+        .card {
+            background: var(--gradient-card);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h3 i {
+            color: var(--secondary);
+        }
+        
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        /* Details/Summary Styling */
+        details {
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            box-shadow: var(--shadow-light);
+        }
+        
+        summary {
+            padding: 15px 20px;
+            background: var(--gradient-header);
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        summary::after {
+            content: '+';
+            font-size: 1.2rem;
+            margin-left: auto;
+            transition: transform 0.3s ease;
+        }
+        
+        details[open] summary::after {
+            content: '-';
+        }
+        
+        .details-content {
+            padding: 20px;
+        }
+        
+        .sub-topic {
+            margin-bottom: 20px;
+        }
+        
+        .sub-topic h4 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 5px;
+        }
+        
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        tr:hover {
+            background: #e9f7fe;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            header, footer, .hero, .btn {
+                display: none;
+            }
+            
+            main {
+                margin-top: 0;
+                box-shadow: none;
+                background: white;
+            }
+            
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+        
+        /* Additional decorative elements */
+        .math-elements {
+            position: absolute;
+            opacity: 0.03;
+            font-size: 15rem;
+            font-weight: bold;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .element-1 {
+            top: 10%;
+            left: 5%;
+            transform: rotate(-15deg);
+        }
+        
+        .element-2 {
+            top: 40%;
+            right: 5%;
+            transform: rotate(15deg);
+        }
+        
+        .element-3 {
+            bottom: 20%;
+            left: 10%;
+            transform: rotate(10deg);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(-15deg); }
+            50% { transform: translateY(-20px) rotate(-15deg); }
+            100% { transform: translateY(0) rotate(-15deg); }
+        }
+        
+        .badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative Background Elements -->
+    <div class="math-elements element-1 floating">∫</div>
+    <div class="math-elements element-2 floating">∑</div>
+    <div class="math-elements element-3 floating">π</div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-square-root-alt"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>คณิตศาสตร์เพิ่มเติม</h1>
+                        <p>ระดับมัธยมศึกษาตอนปลาย</p>
+                    </div>
+                </div>
+                
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#overview" class="active">ภาพรวม</a></li>
+                        <li><a href="#m4">ม.4</a></li>
+                        <li><a href="#m5">ม.5</a></li>
+                        <li><a href="#m6">ม.6</a></li>
+                        <li><a href="#resources">แหล่งเรียนรู้</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>สรุปหลักสูตรคณิตศาสตร์เพิ่มเติม</h1>
+                <p>ระดับชั้นมัธยมศึกษาปีที่ 4 - 6 แนวทางการสอนและเนื้อหาสำหรับผู้บริหาร ครู และนักเรียน</p>
+                <div class="hero-buttons">
+                    <a href="#overview" class="btn btn-primary">
+                        <i class="fas fa-book-open"></i> เริ่มศึกษาหลักสูตร
+                    </a>
+                    <a href="#resources" class="btn btn-secondary">
+                        <i class="fas fa-download"></i> ดาวน์โหลดเอกสาร
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Overview Section -->
+            <section id="overview" class="section">
+                <div class="section-title">
+                    <h2>ภาพรวมหลักสูตร</h2>
+                    <p>หลักสูตรคณิตศาสตร์เพิ่มเติมสำหรับระดับมัธยมศึกษาตอนปลาย ออกแบบมาเพื่อพัฒนาทักษะการคิดเชิงคณิตศาสตร์และการแก้ปัญหา</p>
+                </div>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3><i class="fas fa-cubes"></i> โครงสร้างหลักสูตร</h3>
+                        <p>หลักสูตรแบ่งออกเป็น 3 ระดับชั้น (ม.4, ม.5, ม.6) แต่ละระดับชั้นแบ่งเป็น 2 ภาคเรียน เน้นการสร้างพื้นฐานที่แข็งแรงและพัฒนาสู่หัวข้อขั้นสูง</p>
+                        <ul>
+                            <li>ม.4: พื้นฐานคณิตศาสตร์และพีชคณิต</li>
+                            <li>ม.5: ตรีโกณมิติและเรขาคณิตวิเคราะห์</li>
+                            <li>ม.6: แคลคูลัสและสถิติขั้นสูง</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-bullseye"></i> เป้าหมายการเรียนรู้</h3>
+                        <p>นักเรียนจะสามารถประยุกต์ใช้ความรู้คณิตศาสตร์ในการแก้ปัญหาเชิง現實 วิเคราะห์ข้อมูล และพัฒนาทักษะการคิดอย่างมีเหตุผล</p>
+                        <ul>
+                            <li>พัฒนาทักษะการคิดวิเคราะห์และแก้ปัญหา</li>
+                            <li>เข้าใจแนวคิดทางคณิตศาสตร์ที่จำเป็นสำหรับการศึกษาต่อ</li>
+                            <li>ประยุกต์ใช้คณิตศาสตร์ในสถานการณ์จริง</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-chart-line"></i> การประเมินผล</h3>
+                        <p>ใช้วิธีการประเมินที่หลากหลายเพื่อวัดความเข้าใจและทักษะของนักเรียนอย่างรอบด้าน</p>
+                        <ul>
+                            <li>แบบทดสอบความรู้พื้นฐาน</li>
+                            <li>โครงการแก้ปัญหาเชิง現實</li>
+                            <li>การนำเสนอและอภิปรายผล</li>
+                            <li>แบบประเมินทักษะกระบวนการ</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-sitemap"></i> เสาหลัก 4 ด้านของหลักสูตร</h3>
+                    <div class="grid">
+                        <div>
+                            <h4>พีชคณิตและตรรกศาสตร์</h4>
+                            <p>พื้นฐานการคิดเชิงตรรกะและโครงสร้างพีชคณิต</p>
+                        </div>
+                        <div>
+                            <h4>เรขาคณิตวิเคราะห์และเวกเตอร์</h4>
+                            <p>การศึกษารูปทรงและ空間ผ่านระบบพิกัด</p>
+                        </div>
+                        <div>
+                            <h4>แคลคูลัส</h4>
+                            <p>คณิตศาสตร์ของการเปลี่ยนแปลงและพื้นที่</p>
+                        </div>
+                        <div>
+                            <h4>สถิติและความน่าจะเป็น</h4>
+                            <p>การวิเคราะห์ข้อมูลและการคาดการณ์</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Grade 4 Section -->
+            <section id="m4" class="section">
+                <div class="section-title">
+                    <h2>ระดับชั้นมัธยมศึกษาปีที่ 4</h2>
+                    <p>สร้างพื้นฐานคณิตศาสตร์ที่มั่นคงด้วยหัวข้อพื้นฐานที่สำคัญ</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-book"></i> เนื้อหาภาคเรียนที่ 1</h3>
+                    
+                    <details open>
+                        <summary>เซต (Sets)</summary>
+                        <div class="details-content">
+                            <div class="sub-topic">
+                                <h4>พื้นฐานทฤษฎีเซต</h4>
+                                <ul>
+                                    <li>นิยามและสัญลักษณ์ของเซต</li>
+                                    <li>วิธีการเขียนเซต: แจกแจงสมาชิก, บอกเงื่อนไข</li>
+                                    <li>เซตว่าง, เซตจำกัด, เซตอนันต์</li>
+                                    <li>สับเซตและเพาเวอร์เซต</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>การดำเนินการบนเซต</h4>
+                                <ul>
+                                    <li>ยูเนียน (Union) และอินเตอร์เซกชัน (Intersection)</li>
+                                    <li>ผลต่าง (Difference) และคอมพลีเมนต์ (Complement)</li>
+                                    <li>กฎของเดอร์มอร์แกน (De Morgan's Laws)</li>
+                                    <li>แผนภาพเวนน์-ออยเลอร์ (Venn-Euler Diagrams)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>การประยุกต์ใช้เซต</h4>
+                                <ul>
+                                    <li>การแก้ปัญหาการนับสมาชิก</li>
+                                    <li>การประยุกต์ในความน่าจะเป็น</li>
+                                    <li>แบบฝึกหัดการแก้ปัญหาเชิงตรรกะ</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                    
+                    <details>
+                        <summary>ตรรกศาสตร์ (Logic)</summary>
+                        <div class="details-content">
+                            <div class="sub-topic">
+                                <h4>ประพจน์และตัวเชื่อม</h4>
+                                <ul>
+                                    <li>นิยามของประพจน์</li>
+                                    <li>ตัวเชื่อมทางตรรกศาสตร์: ¬ (นิเสธ), ∧ (และ), ∨ (หรือ), → (implies), ↔ (ก็ต่อเมื่อ)</li>
+                                    <li>ตารางค่าความจริง</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>สัจนิรันดร์และสมมูล</h4>
+                                <ul>
+                                    <li>สัจนิรันดร์ (Tautology) และความขัดแย้ง (Contradiction)</li>
+                                    <li>การตรวจสอบสัจนิรันดร์ด้วยตารางค่าความจริง</li>
+                                    <li>รูปแบบประพจน์ที่สมมูลกัน</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>ตัวบ่งปริมาณ</h4>
+                                <ul>
+                                    <li>ตัวบ่งปริมาณสากล (∀) และตัวบ่งปริมาณ存在 (∃)</li>
+                                    <li>การ否定คำสั่งที่มีตัวบ่งปริมาณ</li>
+                                    <li>การประยุกต์ใช้ในคณิตศาสตร์</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                    
+                    <details>
+                        <summary>จำนวนจริง (Real Numbers) <span class="badge">เนื้อหาเพิ่ม</span></summary>
+                        <div class="details-content">
+                            <div class="sub-topic">
+                                <h4>ระบบจำนวนจริง</h4>
+                                <ul>
+                                    <li>จำนวนธรรมชาติ จำนวนเต็ม จำนวนตรรกยะ และจำนวนอตรรกยะ</li>
+                                    <li>สมบัติของระบบจำนวนจริง: การสลับที่ การเปลี่ยนกลุ่ม การแจกแจง</li>
+                                    <li>เส้นจำนวนและช่วงต่างๆ</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>สมการและอสมการ</h4>
+                                <ul>
+                                    <li>การแก้สมการพหุนาม</li>
+                                    <li>ทฤษฎีบทเศษเหลือและทฤษฎีบทตัวประกอบ</li>
+                                    <li>การแก้อสมการเชิงเส้นและอสมการกำลังสอง</li>
+                                    <li>ค่าสัมบูรณ์และการแก้สมการค่าสัมบูรณ์</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-book"></i> เนื้อหาภาคเรียนที่ 2</h3>
+                    
+                    <details>
+                        <summary>ความสัมพันธ์และฟังก์ชัน</summary>
+                        <div class="details-content">
+                            <div class="sub-topic">
+                                <h4>ความสัมพันธ์</h4>
+                                <ul>
+                                    <li>คาร์ทีเซียนโปรดักต์ของเซต</li>
+                                    <li>โดเมนและเรนจ์ของความสัมพันธ์</li>
+                                    <li>กราฟของความสัมพันธ์</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>ฟังก์ชัน</h4>
+                                <ul>
+                                    <li>นิยามและคุณสมบัติของฟังก์ชัน</li>
+                                    <li>ประเภทของฟังก์ชัน: ฟังก์ชันหนึ่งต่อหนึ่ง ฟังก์ชันทั่วถึง</li>
+                                    <li>การดำเนินการบนฟังก์ชัน</li>
+                                    <li>ฟังก์ชันผกผัน</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                    
+                    <details>
+                        <summary>ฟังก์ชันเอกซ์โพเนนเชียลและลอการิทึม</summary>
+                        <div class="details-content">
+                            <div class="sub-topic">
+                                <h4>ฟังก์ชันเอกซ์โพเนนเชียล</h4>
+                                <ul>
+                                    <li>นิยามและสมบัติของเลขยกกำลัง</li>
+                                    <li>กราฟของฟังก์ชันเอกซ์โพเนนเชียล</li>
+                                    <li>การแก้สมการเอกซ์โพเนนเชียล</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>ฟังก์ชันลอการิทึม</h4>
+                                <ul>
+                                    <li>นิยามและสมบัติของลอการิทึม</li>
+                                    <li>กราฟของฟังก์ชันลอการิทึม</li>
+                                    <li>การแก้สมการลอการิทึม</li>
+                                    <li>การประยุกต์ใช้ในชีวิตจริง</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+            
+            <!-- Grade 5 Section -->
+            <section id="m5" class="section">
+                <div class="section-title">
+                    <h2>ระดับชั้นมัธยมศึกษาปีที่ 5</h2>
+                    <p>พัฒนาความเข้าใจในหัวข้อคณิตศาสตร์ที่ซับซ้อนมากขึ้น</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-book"></i> เนื้อหาภาคเรียนที่ 1</h3>
+                    
+                    <details open>
+                        <summary>ฟังก์ชันตรีโกณมิติ</summary>
+                        <div class="details-content">
+                            <div class="sub-topic">
+                                <h4>พื้นฐานตรีโกณมิติ</h4>
+                                <ul>
+                                    <li>วงกลมหนึ่งหน่วยและมุมในเรเดียน</li>
+                                    <li>ฟังก์ชันไซน์ โคไซน์ และแทนเจนต์</li>
+                                    <li>กราฟของฟังก์ชันตรีโกณมิติและคาบ</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>เอกลักษณ์และสมการตรีโกณมิติ</h4>
+                                <ul>
+                                    <li>เอกลักษณ์พีทาโกรัสและเอกลักษณ์อื่นๆ</li>
+                                    <li>การแก้สมการตรีโกณมิติ</li>
+                                    <li>กฎของไซน์และกฎของโคไซน์</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                    
+                    <details>
+                        <summary>เมทริกซ์</summary>
+                        <div class="details-content">
+                            <div class="sub-topic">
+                                <h4>พื้นฐานเมทริกซ์</h4>
+                                <ul>
+                                    <li>นิยามและประเภทของเมทริกซ์</li>
+                                    <li>การดำเนินการบนเมทริกซ์: การบวก การคูณด้วยสเกลาร์</li>
+                                    <li>การคูณเมทริกซ์</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>ดีเทอร์มิแนนต์และเมทริกซ์ผกผัน</h4>
+                                <ul>
+                                    <li>ดีเทอร์มิแนนต์ของเมทริกซ์ 2x2 และ 3x3</li>
+                                    <li>เมทริกซ์ผกผันและวิธีการหา</li>
+                                    <li>การประยุกต์ใช้แก้ระบบสมการเชิงเส้น</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-book"></i> เนื้อหาภาคเรียนที่ 2</h3>
+                    
+                    <details>
+                        <summary>เวกเตอร์</summary>
+                        <div class="details-content">
+                            <div class="sub-topic">
+                                <h4>พื้นฐานเวกเตอร์</h4>
+                                <ul>
+                                    <li>นิยามและคุณสมบัติของเวกเตอร์</li>
+                                    <li>การเขียนเวกเตอร์ในรูปแบบส่วนประกอบ</li>
+                                    <li>ขนาดและทิศทางของเวกเตอร์</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>การดำเนินการบนเวกเตอร์</h4>
+                                <ul>
+                                    <li>ดอทโปรดักต์และครอสโปรดักต์</li>
+                                    <li>การประยุกต์ใช้: มุมระหว่างเวกเตอร์ พื้นที่ ปริมาตร</li>
+                                    <li>เวกเตอร์ในสามมิติ</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                    
+                    <details>
+                        <summary>จำนวนเชิงซ้อน</summary>
+                        <div class="details-content">
+                            <div class="sub-topic">
+                                <h4>พื้นฐานจำนวนเชิงซ้อน</h4>
+                                <ul>
+                                    <li>นิยามและรูปแบบของจำนวนเชิงซ้อน</li>
+                                    <li>การดำเนินการบนจำนวนเชิงซ้อน</li>
+                                    <li>สังยุคและค่าสัมบูรณ์ของจำนวนเชิงซ้อน</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>รูปแบบเชิงขั้วและทฤษฎีบทเดอมัวร์</h4>
+                                <ul>
+                                    <li>การเขียนจำนวนเชิงซ้อนในรูปแบบเชิงขั้ว</li>
+                                    <li>ทฤษฎีบทเดอมัวร์และการประยุกต์ใช้</li>
+                                    <li>รากที่ n ของจำนวนเชิงซ้อน</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+            
+            <!-- Grade 6 Section -->
+            <section id="m6" class="section">
+                <div class="section-title">
+                    <h2>ระดับชั้นมัธยมศึกษาปีที่ 6</h2>
+                    <p>หัวข้อขั้นสูงเพื่อเตรียมความพร้อมสำหรับการศึกษาระดับอุดมศึกษา</p>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-book"></i> เนื้อหาภาคเรียนที่ 1</h3>
+                    
+                    <details open>
+                        <summary>แคลคูลัสเบื้องต้น</summary>
+                        <div class="details-content">
+                            <div class="sub-topic">
+                                <h4>ลิมิตและความต่อเนื่อง</h4>
+                                <ul>
+                                    <li>แนวคิดของลิมิต</li>
+                                    <li>ลิมิตด้านเดียวและลิมิตที่อนันต์</li>
+                                    <li>ความต่อเนื่องของฟังก์ชัน</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>อนุพันธ์</h4>
+                                <ul>
+                                    <li>นิยามของอนุพันธ์</li>
+                                    <li>กฎการหาอนุพันธ์</li>
+                                    <li>การประยุกต์อนุพันธ์: อัตราการเปลี่ยนแปลง ค่าสูงสุด-ต่ำสุด</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>ปริพันธ์</h4>
+                                <ul>
+                                    <li>ปฏิยานุพันธ์และปริพันธ์ไม่จำกัดเขต</li>
+                                    <li>ปริพันธ์จำกัดเขตและพื้นที่ใต้โค้ง</li>
+                                    <li>ทฤษฎีบทพื้นฐานของแคลคูลัส</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                    
+                    <details>
+                        <summary>ลำดับและอนุกรม</summary>
+                        <div class="details-content">
+                            <div class="sub-topic">
+                                <h4>ลำดับ</h4>
+                                <ul>
+                                    <li>ลำดับเลขคณิตและลำดับเรขาคณิต</li>
+                                    <li>ลิมิตของลำดับ</li>
+                                    <li>การประยุกต์ใช้ลำดับ</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>อนุกรม</h4>
+                                <ul>
+                                    <li>อนุกรมเลขคณิตและอนุกรมเรขาคณิต</li>
+                                    <li>สัญลักษณ์ซิกมา (Σ)</li>
+                                    <li>การทดสอบการลู่เข้าของอนุกรม</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-book"></i> เนื้อหาภาคเรียนที่ 2</h3>
+                    
+                    <details>
+                        <summary>สถิติและความน่าจะเป็น</summary>
+                        <div class="details-content">
+                            <div class="sub-topic">
+                                <h4>สถิติเชิงพรรณนา</h4>
+                                <ul>
+                                    <li>การนำเสนอข้อมูล: ตาราง แผนภูมิ</li>
+                                    <li>ค่ากลาง: มัชฌิม ฐานนิยม มัธยฐาน</li>
+                                    <li>การวัดการกระจาย: ส่วนเบี่ยงเบนมาตรฐาน ความแปรปรวน</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>ความน่าจะเป็น</h4>
+                                <ul>
+                                    <li>พื้นฐานความน่าจะเป็น</li>
+                                    <li>กฎของการนับ: การเรียงสับเปลี่ยนและการจัดหมู่</li>
+                                    <li>ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                    
+                    <details>
+                        <summary>การแจกแจงความน่าจะแบบต่อเนื่อง</summary>
+                        <div class="details-content">
+                            <div class="sub-topic">
+                                <h4>การแจกแจงปกติ</h4>
+                                <ul>
+                                    <li>คุณสมบัติของเส้นโค้งปกติ</li>
+                                    <li>ตาราง Z-score</li>
+                                    <li>การประยุกต์ใช้ในการวิเคราะห์ข้อมูล</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="sub-topic">
+                                <h4>การแจกแจงแบบอื่นๆ</h4>
+                                <ul>
+                                    <li>การแจกแจงแบบทวินาม</li>
+                                    <li>การแจกแจงแบบปัวซง</li>
+                                    <li>การประยุกต์ใช้ในสถานการณ์จริง</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+            
+            <!-- Resources Section -->
+            <section id="resources" class="section">
+                <div class="section-title">
+                    <h2>แหล่งเรียนรู้เพิ่มเติม</h2>
+                    <p>ทรัพยากรและสื่อการเรียนการสอนเพื่อเสริมสร้างความเข้าใจ</p>
+                </div>
+                
+                <div class="grid">
+                    <div class="card">
+                        <h3><i class="fas fa-book"></i> หนังสือเรียนแนะนำ</h3>
+                        <ul>
+                            <li>คณิตศาสตร์เพิ่มเติม ม.4-6 (สสวท.)</li>
+                            <li>สรุปสูตรคณิตศาสตร์ ม.ปลาย ฉบับสมบูรณ์</li>
+                            <li>ตะลุยโจทย์คณิตศาสตร์ PAT1</li>
+                            <li>คณิตศาสตร์ขั้นสูงสำหรับมัธยมศึกษาตอนปลาย</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-globe"></i> เว็บไซต์แนะนำ</h3>
+                        <ul>
+                            <li>คลังความรู้ SciMath (สสวท.)</li>
+                            <li>TruePlookpanya</li>
+                            <li>คณิตศาสตร์ออนไลน์ by ครูโจ</li>
+                            <li>โครงการพัฒนาคุณภาพการศึกษาด้วยเทคโนโลยีสารสนเทศ (DLIT)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3><i class="fas fa-video"></i> ช่องยูทูปแนะนำ</h3>
+                        <ul>
+                            <li>คณิตศาสตร์ออนไลน์ฟรี</li>
+                            <li>สอนคณิตโดยพี่แท็ป</li>
+                            <li>คณิตศาสตร์ง่ายๆ by ครูอิ๋ว</li>
+                            <li>โครงการเรียนฟรีกับสสวท.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><i class="fas fa-download"></i> เอกสารดาวน์โหลด</h3>
+                    <div class="grid">
+                        <div>
+                            <h4>แผนการสอน</h4>
+                            <ul>
+                                <li><a href="#">แผนการจัดการเรียนรู้ ม.4 ภาคเรียนที่ 1</a></li>
+                                <li><a href="#">แผนการจัดการเรียนรู้ ม.5 ภาคเรียนที่ 2</a></li>
+                                <li><a href="#">แผนการจัดการเรียนรู้ ม.6 ภาคเรียนที่ 1</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>แบบฝึกหัด</h4>
+                            <ul>
+                                <li><a href="#">แบบฝึกหัดเรื่องเซตและตรรกศาสตร์</a></li>
+                                <li><a href="#">แบบฝึกหัดเรื่องแคลคูลัส</a></li>
+                                <li><a href="#">แบบฝึกหัดเรื่องความน่าจะเป็น</a></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4>ข้อสอบและเฉลย</h4>
+                            <ul>
+                                <li><a href="#">ข้อสอบคณิตศาสตร์ O-NET 5 ปีย้อนหลัง</a></li>
+                                <li><a href="#">ข้อสอบ PAT1 พร้อมเฉลยละเอียด</a></li>
+                                <li><a href="#">แนวข้อสอบเข้ามหาวิทยาลัย</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>เกี่ยวกับหลักสูตร</h3>
+                    <p>หลักสูตรคณิตศาสตร์เพิ่มเติมสำหรับระดับมัธยมศึกษาตอนปลาย ได้รับการออกแบบโดยผู้เชี่ยวชาญด้านการศึกษาคณิตศาสตร์ เพื่อพัฒนาศักยภาพของนักเรียนไทย</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-line"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>ลิงก์ด่วน</h3>
+                    <ul>
+                        <li><a href="#overview">ภาพรวมหลักสูตร</a></li>
+                        <li><a href="#m4">ระดับชั้นม.4</a></li>
+                        <li><a href="#m5">ระดับชั้นม.5</a></li>
+                        <li><a href="#m6">ระดับชั้นม.6</a></li>
+                        <li><a href="#resources">แหล่งเรียนรู้</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>ข้อมูลเพิ่มเติม</h3>
+                    <ul>
+                        <li><a href="#">นโยบายความเป็นส่วนตัว</a></li>
+                        <li><a href="#">ข้อกำหนดการใช้งาน</a></li>
+                        <li><a href="#">คำถามที่พบบ่อย</a></li>
+                        <li><a href="#">แผนผังเว็บไซต์</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 หลักสูตรคณิตศาสตร์เพิ่มเติม ระดับมัธยมศึกษาตอนปลาย. พัฒนาเพื่อการศึกษาไทย</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu after clicking a link
+                    document.querySelector('nav').classList.remove('active');
+                }
+            });
+        });
+        
+        // Highlight active section in navigation
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.scrollY >= (sectionTop - 150)) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSection}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Add animation to cards when they come into view
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards for animation
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
